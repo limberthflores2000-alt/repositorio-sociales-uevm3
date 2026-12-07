@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repositorio Ciencias Sociales y Filosofía — UE Virgen del Mar 3</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <img
+          src="assets/logo-uevm3.png"
+          alt="Logo Unidad Educativa Virgen del Mar 3"
+          class="school-logo"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+        />
+        <div id="logoFallback" class="logo-fallback" aria-hidden="true">UEVM3</div>
+        <span class="badge-grade">5.º SECUNDARIA</span>
+      </div>
+
+      <div class="header-titles">
+        <h1>Repositorio de trabajos de área de Ciencias Sociales</h1>
+        <p class="subtitle">
+          Trabajos realizados por estudiantes de 5to de secundaria — Unidad Educativa Virgen del Mar 3
+        </p>
+      </div>
+
+      <div class="live-scoreboard" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <div>
+          <div id="totalVotesText" class="total-votes">Total de votos: 0</div>
+          <div id="leaderText" class="leader-text">Líder: Sin votos aún</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar" aria-label="Filtros y estado de conexión">
+      <div class="filter-group" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="filter-btn is-active" data-filter="all">
+          Todos (<span id="countAll">15</span>)
+        </button>
+        <button type="button" class="filter-btn" data-filter="Monumentos históricos">
+          Monumentos históricos (<span id="countMonumentos">13</span>)
+        </button>
+        <button type="button" class="filter-btn" data-filter="Podcast filosófico">
+          Podcast filosófico (<span id="countPodcast">2</span>)
+        </button>
+      </div>
+
+      <div id="statusBanner" class="status-pill" role="status">
+        Conectando votación...
+      </div>
+    </section>
+
+    <section id="videosGrid" class="videos-grid" aria-label="Catálogo de videos estudiantiles">
+      <!-- Las 15 tarjetas se renderizan dinámicamente desde js/app.js -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Unidad Educativa Virgen del Mar 3 • Área de Ciencias Sociales y Filosofía • 5.º de Secundaria
+    </p>
+  </footer>
+
+  <!-- SDK de Firebase (compat v9.23.0 para sitio estático) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+  <!-- Configuración de Firebase (opcional: si no existe o no está configurada, app.js usa respaldo local) -->
+  <script src="js/firebase-config.js" onerror="window.__FIREBASE_CONFIG_MISSING__ = true;"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
